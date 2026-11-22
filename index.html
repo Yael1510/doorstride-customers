@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Order with DoorStride</title>
+<meta name="description" content="Order food, pabili and packages, pay on delivery, and track your rider to your door.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Order with DoorStride">
+<meta property="og:description" content="Order food, pabili and packages, pay on delivery, and track your rider to your door.">
+<meta property="og:url" content="https://yael1510.github.io/doorstride-customers/">
+<meta property="og:image" content="https://doorstride.expo.app/icon-512.png">
+<meta name="theme-color" content="#2459d6">
+<link rel="icon" href="https://doorstride.expo.app/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://doorstride.expo.app/apple-touch-icon.png">
+<link rel="alternate" hreflang="fil" href="https://yael1510.github.io/doorstride-customers/fil/">
+<style>*{box-sizing:border-box} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap">
+<style>
+/* One phone-width column: a route of numbered stops down the page, like the rider's own job card. */
+:root {
+  --bg: #eef3fb; --card: #ffffff; --fg: #12203a; --muted: #56657e; --line: #d5dfee;
+  --blue: #2459d6; --blue-soft: #e3ebfb; --on-blue: #ffffff; --navy: #0f1b2d; --ok: #10805a; --warn: #a6620a; --warn-soft: #fdf1df;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c1424; --card: #142036; --fg: #e7eefa; --muted: #9aaac4; --line: #24344f;
+  --blue: #6d9bff; --blue-soft: #1b2b4a; --on-blue: #0b1222; --navy: #e7eefa; --ok: #4fd1a1; --warn: #f2b45a; --warn-soft: #2e2516; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0c1424; --card: #142036; --fg: #e7eefa; --muted: #9aaac4; --line: #24344f;
+  --blue: #6d9bff; --blue-soft: #1b2b4a; --on-blue: #0b1222; --navy: #e7eefa; --ok: #4fd1a1; --warn: #f2b45a; --warn-soft: #2e2516; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 500 15.5px/1.55 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+main { max-width: 640px; margin: 0 auto; display: grid; gap: 22px; }
+header { background: var(--blue); color: var(--on-blue); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 34px max(16px, env(safe-area-inset-left, 0px)) 30px; }
+header .in { max-width: 640px; margin: 0 auto; display: grid; gap: 8px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-weight: 800; letter-spacing: 0.01em; opacity: 0.92; }
+.lang { color: var(--on-blue); font-weight: 700; font-size: 0.85rem; text-decoration: none; border: 1.5px solid currentColor; border-radius: 99px; padding: 4px 12px; opacity: 0.95; }
+.lang:focus-visible { outline: 3px solid var(--on-blue); outline-offset: 2px; }
+h1 { font-size: clamp(1.7rem, 6vw, 2.2rem); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 700; }
+header p { margin: 0; opacity: 0.92; max-width: 52ch; }
+h2 { font-size: 1.22rem; margin: 0; text-wrap: balance; display: flex; align-items: center; gap: 10px; }
+h2 .tag { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); background: var(--blue-soft); padding: 3px 9px; border-radius: 99px; }
+section { display: grid; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+ul.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+ul.ticks li::before { content: "✓"; color: var(--ok); font-weight: 800; }
+/* The delivery itself: a route line with lettered stops, the way the app draws A and B. */
+ol.route { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+ol.route li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; position: relative; padding-bottom: 16px; }
+ol.route li::after { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: var(--line); }
+ol.route li:last-child::after { display: none; }
+.dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: var(--on-blue); font-weight: 800; font-size: 0.9rem; z-index: 1; font-variant-numeric: tabular-nums; }
+.dot.b { background: var(--navy); color: var(--card); }
+.step { min-width: 0; display: grid; gap: 4px; padding-top: 5px; }
+.step strong { font-weight: 700; }
+.btn { display: inline-block; font-weight: 700; font-size: 0.86rem; background: var(--blue-soft); color: var(--blue); padding: 1px 8px; border-radius: 7px; white-space: nowrap; }
+/* Money: the same split the rider sees on every order. */
+.split { display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
+.split div { display: flex; justify-content: space-between; gap: 12px; }
+.split .total { border-top: 1px solid var(--line); padding-top: 6px; font-weight: 800; }
+.split .minus { color: var(--muted); }
+.big { font-size: 1.6rem; font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
+.note { background: var(--warn-soft); border-color: transparent; }
+.note strong { color: var(--warn); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.contact { display: grid; gap: 6px; }
+.contact a { color: var(--blue); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.contact a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.kind { gap: 6px; }
+.kind strong { font-size: 1.05rem; }
+</style>
+
+</head>
+<body>
+<main>
+  <header>
+    <div class="in">
+      <div class="top"><span class="brand">DoorStride · Customer</span><a class="lang" href="fil/" lang="fil">Basahin sa Filipino</a></div>
+      <h1>Order in a few taps, <em>track it to your door.</em></h1>
+      <p>How to order food, pabili and packages with DoorStride in San Isidro, Gapan, Jaen, San Leonardo, Cabiao and San Antonio. We deliver daily, 6:00 AM – 11:00 PM.</p>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="tag">Start</span> Get the app</h2>
+    <div class="card">
+      <ul class="ticks">
+        <li><span>Open <strong>doorstride.expo.app</strong> and tap <span class="btn">Create an account</span>, or <span class="btn">Sign up with Google</span>. It’s free.</span></li>
+        <li><span><strong>Add DoorStride to your home screen</strong> so it opens like an app (Chrome: menu ⋮ → Add to Home screen; iPhone Safari: Share → Add to Home Screen). The sign-in page shows you how, step by step.</span></li>
+        <li><span>Tap <span class="btn">Turn on alerts</span> so you hear when a rider takes your order, picks it up, and is almost there.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Choose</span> What do you need?</h2>
+    <div class="grid3">
+      <div class="card kind"><strong>Food</strong><span class="muted">From our partner stores. Browse the menu with photos and prices, tap <span class="btn">+</span> on what you want, then <span class="btn">Order</span>.</span></div>
+      <div class="card kind"><strong>Item · Pabili</strong><span class="muted">From any shop. Write what to buy; the rider pays for it and you pay them back when it arrives.</span></div>
+      <div class="card kind"><strong>Package</strong><span class="muted">Send something from one place to another, same day: documents, parcels, things you forgot.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Book</span> Your order, step by step</h2>
+    <div class="card">
+      <ol class="route">
+        <li><div class="dot">A</div><div class="step"><strong>Set the pickup</strong><span class="muted">Picked a partner store? The pickup is set for you. Otherwise search a <strong>landmark, street or barangay</strong> (churches, schools, markets, halls), use <strong>Landmarks near the pin</strong>, or move the pin on the map.</span></div></li>
+        <li><div class="dot b">B</div><div class="step"><strong>Set the drop-off</strong><span class="muted">Tap <span class="btn">Use my current location as the drop-off</span> or search the same way. Add a short note that helps the rider, like “blue gate beside the sari-sari store”. Save your home or work as a <strong>saved place</strong> for next time.</span></div></li>
+        <li><div class="dot">+</div><div class="step"><strong>More stops (optional)</strong><span class="muted">Need things from two or more places? Add up to <strong>5 extra stops</strong> in one order, each with what to get there.</span></div></li>
+        <li><div class="dot">1</div><div class="step"><strong>Say what the rider should get</strong><span class="muted">For pabili, add the <strong>item cost</strong> if you know it, and choose what to do if something is out of stock: replace it, skip it, or call you first.</span></div></li>
+        <li><div class="dot">2</div><div class="step"><strong>Now or later</strong><span class="muted">Under <strong>When</strong>, choose <strong>Now</strong> or <strong>Schedule for later</strong> (today or tomorrow, within our hours).</span></div></li>
+        <li><div class="dot">3</div><div class="step"><strong>Check and book</strong><span class="muted">Enter the recipient’s name and mobile number, add a promo code if you have one, and a tip if you like. You see the full price before you tap <span class="btn">Book delivery</span>.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Price</span> What you pay</h2>
+    <div class="grid2">
+      <div class="card">
+        <p><strong>Delivery fee:</strong> ₱60 for the first 2 km, then ₱15 per km. Each extra stop adds ₱15.</p>
+        <p class="muted">Plus the cost of any items the rider buys for you, and a tip if you add one (100% goes to the rider).</p>
+      </div>
+      <div class="card">
+        <p class="muted">Example: Pabili, 2.2 km, ₱149 of items</p>
+        <div class="split">
+          <div><span>Items</span><span>₱149.00</span></div>
+          <div><span>Delivery fee</span><span>₱75.00</span></div>
+          <div class="total"><span>You pay the rider</span><span class="big">₱224.00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card note">
+      <p><strong>Pay when it arrives.</strong> Pay the rider in <strong>cash</strong>, or by <strong>GCash</strong> or <strong>Maya</strong> if your rider has it (their number shows on your order). There’s nothing to pay in advance.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Track</span> Follow your order</h2>
+    <div class="card">
+      <ul class="ticks">
+        <li><span>Your order page shows each stage: <strong>Rider found → Picked up → Arriving → Delivered</strong>, with an estimated arrival time.</span></li>
+        <li><span>Watch your rider move on the map. You’ll get <strong>“Your rider is almost there”</strong> when they’re about a minute away, so you can meet them at the gate.</span></li>
+        <li><span>Hard-to-find place? Tap <span class="btn">Share my current location</span> so the rider is guided straight to you.</span></li>
+        <li><span>Use <span class="btn">Message rider</span> or <span class="btn">Call</span> on your order page while it’s on the way.</span></li>
+        <li><span>Food from a partner store is sent to a rider once the store has accepted it, timed so it arrives fresh.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">After</span> Delivered</h2>
+    <div class="card">
+      <ul class="ticks">
+        <li><span>Every delivery has a <strong>photo proof</strong> you can see on your order.</span></li>
+        <li><span><strong>Rate your rider</strong>, and add or raise a tip if you’d like to thank them.</span></li>
+        <li><span>Something wrong? Tap <span class="btn">Report a problem</span> on the order and we’ll sort it out.</span></li>
+        <li><span>Want the same again? Tap <span class="btn">Order again</span>.</span></li>
+      </ul>
+    </div>
+    <div class="card note">
+      <p><strong>Changed your mind?</strong> You can <strong>cancel</strong> from the order page until the rider has picked up your order.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Help</span> Need a hand?</h2>
+    <div class="card contact">
+      <p>Message our Facebook Page or call us, daily 6:00 AM – 11:00 PM. Your Account page has these too.</p>
+      <a href="https://www.facebook.com/doorstride" target="_blank" rel="noopener">facebook.com/doorstride</a>
+      <span>Mobile: <strong>0963 267 0131</strong></span>
+      <span>Email: <strong>doorstride.official@gmail.com</strong></span>
+    </div>
+  </section>
+
+  <footer>DoorStride · Every door, in stride.</footer>
+</main>
+</body>
+</html>
